@@ -1,0 +1,331 @@
+{
+	"info": {
+		"_postman_id": "c658321c-6bbc-468b-8a19-98e5a9047a82",
+		"name": "Spy Cat Agency API",
+		"description": "Complete API collection for Spy Cat Agency Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32956212"
+	},
+	"item": [
+		{
+			"name": "Spy Cats",
+			"item": [
+				{
+					"name": "List All Cats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/cats/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cats",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Cat",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/cats/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cats",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Cat",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Agent Whiskers\",\n  \"years_of_experience\": 5,\n  \"breed\": \"Siamese\",\n  \"salary\": 50000.00\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/cats/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cats",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Cat Salary",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"salary\": 55000.00\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/cats/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cats",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Cat",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/cats/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cats",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Missions",
+			"item": [
+				{
+					"name": "List All Missions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/missions/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Mission",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/missions/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Mission with Targets",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"targets\": [\n    {\n      \"name\": \"Target Alpha\",\n      \"country\": \"USA\",\n      \"notes\": \"High priority intelligence target\"\n    },\n    {\n      \"name\": \"Target Beta\",\n      \"country\": \"UK\",\n      \"notes\": \"Secondary surveillance target\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/missions/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Cat to Mission",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cat_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/missions/1/assign-cat/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								"1",
+								"assign-cat",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Target Notes",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"notes\": \"Updated: Target has been located and under surveillance\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/missions/1/targets/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								"1",
+								"targets",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Complete Target",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"complete\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/missions/1/targets/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								"1",
+								"targets",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Complete Mission",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/missions/1/complete/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								"1",
+								"complete",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Mission",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/missions/1/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"missions",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"type": "string"
+		}
+	]
+}
